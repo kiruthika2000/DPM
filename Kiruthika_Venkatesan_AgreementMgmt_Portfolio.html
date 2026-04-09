@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiruthika Venkatesan — Enterprise SaaS PM · Agreement Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f9f8;--white:#ffffff;--ink:#0d1f1b;
+  --s1:#f0f5f3;--s2:#e8efec;--card:#ffffff;
+  --b1:rgba(13,31,27,.07);--b2:rgba(13,31,27,.13);
+  --muted:rgba(13,31,27,.5);--dim:rgba(13,31,27,.28);
+  --teal:#006B5E;--teal2:#008a78;--teallt:#e6f4f1;
+  --slate:#2d4a44;--slatelt:#d4e6e2;
+  --amber:#b06820;--amber2:#fff4e6;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:.9rem 3rem;background:rgba(247,249,248,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--b1);}
+.nl{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink);text-decoration:none;}
+.nl span{color:var(--teal);}
+.nr{display:flex;gap:2rem;list-style:none;}
+.nr a{font-size:.67rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nr a:hover,.nr a.active{color:var(--teal);}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;position:relative;overflow:hidden;}
+.hl{display:flex;flex-direction:column;justify-content:center;padding:9rem 4rem 6rem 5.5rem;background:var(--white);position:relative;z-index:1;}
+.hr{background:var(--slate);display:flex;flex-direction:column;justify-content:center;padding:9rem 3.5rem 6rem;position:relative;overflow:hidden;}
+.hr::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 80% 20%,rgba(0,107,94,.25) 0%,transparent 55%),radial-gradient(circle at 20% 80%,rgba(0,107,94,.12) 0%,transparent 50%);pointer-events:none;}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:1.75rem;opacity:0;animation:up .7s ease .1s forwards;}
+.eyebrow::before{content:'';width:18px;height:1.5px;background:var(--teal);}
+.hero-name{font-family:var(--serif);font-size:clamp(2.8rem,4.5vw,5rem);line-height:.92;font-weight:700;color:var(--ink);margin-bottom:1.4rem;opacity:0;animation:up .7s ease .25s forwards;}
+.hero-name em{font-style:italic;font-weight:300;color:var(--teal);}
+.hero-desc{font-size:.91rem;line-height:1.85;color:var(--muted);max-width:44ch;margin-bottom:2.5rem;opacity:0;animation:up .7s ease .4s forwards;}
+.hero-desc strong{color:var(--ink);font-weight:500;}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;opacity:0;animation:up .7s ease .55s forwards;}
+.btn-p{display:inline-flex;align-items:center;gap:.4rem;background:var(--teal);color:#fff;padding:.82rem 1.75rem;font-size:.8rem;font-weight:600;letter-spacing:.02em;text-decoration:none;transition:all .22s;}
+.btn-p:hover{background:var(--teal2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,107,94,.25);}
+.btn-s{display:inline-flex;align-items:center;gap:.4rem;background:transparent;color:var(--ink);padding:.82rem 1.75rem;font-size:.8rem;font-weight:500;letter-spacing:.02em;text-decoration:none;border:1.5px solid var(--b2);transition:all .22s;}
+.btn-s:hover{border-color:var(--teal);color:var(--teal);}
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.08);margin-bottom:1.5rem;opacity:0;animation:fade 1s ease .75s forwards;}
+.mc{background:rgba(255,255,255,.06);padding:1.6rem 1.35rem;transition:background .2s;position:relative;overflow:hidden;}
+.mc:hover{background:rgba(255,255,255,.12);}
+.mc::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--teal),transparent);opacity:0;transition:opacity .25s;}
+.mc:hover::before{opacity:1;}
+.mn{font-family:var(--serif);font-size:2.3rem;font-weight:700;line-height:1;margin-bottom:.28rem;color:#5dffd6;}
+.ml{font-size:.6rem;color:rgba(255,255,255,.5);line-height:1.45;font-family:var(--mono);}
+
+.stack{opacity:0;animation:fade 1s ease 1s forwards;}
+.stk-l{font-family:var(--mono);font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:.65rem;}
+.stk-p{display:flex;flex-wrap:wrap;gap:.38rem;}
+.sp{font-family:var(--mono);font-size:.56rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.62);padding:.22rem .52rem;transition:all .2s;}
+.sp:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);}
+.sp.hi{border-color:rgba(0,107,94,.55);color:rgba(93,255,214,.8);}
+
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);background:var(--white);}
+.si{padding:2.25rem 2rem;border-right:1px solid var(--b1);transition:background .2s;}
+.si:last-child{border-right:none;}
+.si:hover{background:var(--teallt);}
+.sn{font-family:var(--serif);font-size:2.5rem;font-weight:700;line-height:1;color:var(--teal);margin-bottom:.22rem;}
+.ss{font-size:.68rem;color:var(--muted);line-height:1.5;}
+
+section{position:relative;z-index:1;}
+.con{max-width:1120px;margin:0 auto;padding:0 3.5rem;}
+.sh{display:flex;align-items:center;gap:1.25rem;margin-bottom:3.5rem;}
+.shn{font-family:var(--mono);font-size:.56rem;color:var(--teal);letter-spacing:.14em;}
+.sht{font-family:var(--serif);font-size:2.1rem;font-weight:700;color:var(--ink);line-height:1;}
+.shr{flex:1;height:1px;background:var(--b1);margin-left:.75rem;}
+
+/* EXPERIENCE */
+.exp-sec{padding:7rem 0;background:var(--white);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);}
+.ei{display:grid;grid-template-columns:185px 1fr;gap:3.5rem;padding:2.75rem 0;border-bottom:1px solid var(--b1);opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s;}
+.ei.vis{opacity:1;transform:translateY(0);}
+.ei:last-child{border-bottom:none;}
+.eco{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.3rem;}
+.edt{font-size:.67rem;color:var(--muted);margin-bottom:.55rem;font-family:var(--mono);}
+.ebdg{display:inline-block;font-family:var(--mono);font-size:.52rem;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(0,107,94,.22);padding:.14rem .48rem;background:var(--teallt);}
+.er{font-family:var(--serif);font-size:1.35rem;font-weight:700;line-height:1.15;color:var(--ink);margin-bottom:.8rem;}
+.ed{font-size:.82rem;color:var(--muted);line-height:1.78;margin-bottom:1.1rem;}
+.ew{display:flex;flex-wrap:wrap;gap:.4rem;}
+.wt{font-family:var(--mono);font-size:.56rem;letter-spacing:.04em;background:var(--teallt);color:var(--teal);border:1px solid rgba(0,107,94,.18);padding:.22rem .52rem;transition:all .2s;}
+.wt:hover{background:var(--teal);color:#fff;}
+
+/* CAPABILITIES */
+.cap-sec{padding:7rem 0;background:var(--s1);}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--b1);}
+.cg{background:var(--white);padding:2.25rem;transition:background .2s;position:relative;overflow:hidden;}
+.cg:hover{background:var(--teallt);}
+.cg::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.cg:hover::after{transform:scaleX(1);}
+.cg-tag{font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem;}
+.cg-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+.cg-desc{font-size:.75rem;color:var(--muted);line-height:1.65;}
+.cg-metric{margin-top:.9rem;padding:.45rem .72rem;background:var(--teallt);font-family:var(--mono);font-size:.57rem;color:var(--teal);letter-spacing:.04em;border-left:2px solid var(--teal);}
+
+/* PROJECTS */
+.proj-sec{padding:7rem 0;background:var(--white);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--b1);}
+.pc{background:var(--white);padding:2.75rem;position:relative;overflow:hidden;opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s,background .2s;}
+.pc.vis{opacity:1;transform:translateY(0);}
+.pc:hover{background:var(--teallt);}
+.pc::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--slate),var(--teal),transparent);}
+.pnum{font-family:var(--mono);font-size:.53rem;letter-spacing:.14em;color:var(--dim);margin-bottom:1.1rem;}
+.pt{font-family:var(--serif);font-size:1.28rem;font-weight:700;line-height:1.2;color:var(--ink);margin-bottom:.55rem;}
+.ps{font-family:var(--mono);font-size:.53rem;letter-spacing:.07em;color:var(--teal);margin-bottom:1.2rem;}
+.pd{font-size:.81rem;color:var(--muted);line-height:1.78;margin-bottom:1.75rem;}
+.pr2{border-top:1px solid var(--b1);padding-top:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.rn{font-family:var(--serif);font-size:1.65rem;font-weight:700;line-height:1;margin-bottom:.2rem;color:var(--teal);}
+.rl{font-size:.6rem;color:var(--dim);line-height:1.4;font-family:var(--mono);}
+
+/* SKILLS */
+.sk-sec{padding:7rem 0;background:var(--s1);}
+.sk-layout{display:grid;grid-template-columns:1fr 2.2fr;gap:5rem;align-items:start;}
+.sk-left{position:relative;}
+.sk-quote{font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--ink);line-height:1.42;padding-top:1.5rem;font-style:italic;}
+.sk-quote::before{content:'';position:absolute;top:0;left:0;width:28px;height:2px;background:var(--teal);}
+.sk-quote cite{display:block;font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-style:normal;margin-top:.9rem;}
+.skg{display:flex;flex-direction:column;gap:1.75rem;}
+.skgl{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;}
+.skgt{display:flex;flex-wrap:wrap;gap:.4rem;}
+.st{font-size:.76rem;padding:.3rem .74rem;background:var(--white);color:var(--muted);border:1px solid var(--b1);transition:all .2s;cursor:default;}
+.st:hover{border-color:var(--b2);color:var(--ink);}
+.st.hi{background:var(--teallt);color:var(--teal);border-color:rgba(0,107,94,.22);font-weight:500;}
+.st.hi:hover{background:var(--teal);color:#fff;}
+.st.sl{background:var(--slatelt);color:var(--slate);border-color:rgba(45,74,68,.2);font-weight:500;}
+.st.sl:hover{background:var(--slate);color:#fff;}
+
+/* EDU */
+.edu-sec{padding:5rem 0;background:var(--white);border-top:1px solid var(--b1);}
+.edu-g{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--b1);}
+.ec{background:var(--white);padding:2.25rem;border-left:3px solid transparent;transition:all .2s;}
+.ec:hover{background:var(--teallt);border-left-color:var(--teal);}
+.ed2{font-family:var(--serif);font-size:1.08rem;font-weight:700;color:var(--ink);margin-bottom:.26rem;}
+.es{font-size:.74rem;color:var(--muted);margin-bottom:.8rem;font-family:var(--mono);}
+.er2{display:flex;gap:1.5rem;}
+.eg{font-family:var(--mono);font-size:.6rem;color:var(--teal);letter-spacing:.08em;font-weight:500;}
+.edt2{font-family:var(--mono);font-size:.6rem;color:var(--dim);letter-spacing:.06em;}
+
+/* CONTACT */
+.ct-sec{padding:8rem 0;text-align:center;background:var(--slate);position:relative;overflow:hidden;}
+.ct-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,107,94,.2) 0%,transparent 65%);pointer-events:none;}
+.ct-ey{font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:.75rem;position:relative;z-index:1;}
+.ct-ey::before,.ct-ey::after{content:'';display:inline-block;width:28px;height:1px;background:rgba(255,255,255,.25);}
+.ct-h{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4rem);font-weight:700;color:#fff;line-height:1.05;margin-bottom:1rem;position:relative;z-index:1;}
+.ct-h em{font-style:italic;font-weight:300;color:#5dffd6;}
+.ct-sub{font-size:.82rem;color:rgba(255,255,255,.42);margin-bottom:3rem;position:relative;z-index:1;font-family:var(--mono);}
+.ct-links{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;position:relative;z-index:1;}
+.cl{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.06em;color:rgba(255,255,255,.58);text-decoration:none;padding:.7rem 1.4rem;border:1px solid rgba(255,255,255,.14);transition:all .2s;}
+.cl:hover{color:#5dffd6;border-color:rgba(0,107,94,.5);background:rgba(0,107,94,.15);}
+
+footer{background:#111f1c;border-top:1px solid rgba(255,255,255,.05);padding:1.35rem 3.5rem;display:flex;justify-content:space-between;align-items:center;}
+.fn{font-family:var(--serif);font-size:.84rem;color:rgba(255,255,255,.22);font-style:italic;}
+.fr{font-family:var(--mono);font-size:.52rem;letter-spacing:.08em;color:rgba(255,255,255,.18);}
+
+@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+::-webkit-scrollbar{width:2px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--teal);}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nl">K<span>.</span>Venkatesan</a>
+  <ul class="nr">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hl">
+    <p class="eyebrow">Enterprise SaaS PM · Agreement Management · Integration · San Francisco, CA</p>
+    <h1 class="hero-name">Kiruthika<br><em>Venkatesan</em></h1>
+    <p class="hero-desc">
+      Building <strong>intelligent agreement management and enterprise data onboarding platforms</strong> — from bulk data migration and automated document categorization to Salesforce-integrated agreement connector architecture. 5+ years translating complex enterprise customer needs into <strong>scalable integration products</strong> with disciplined execution.
+    </p>
+    <div class="hero-cta">
+      <a href="#capabilities" class="btn-p">Platform Capabilities →</a>
+      <a href="#contact" class="btn-s">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hr">
+    <div class="mgrid">
+      <div class="mc"><div class="mn">84%</div><div class="ml">Enterprise platform adoption · agreement management · 6 months</div></div>
+      <div class="mc"><div class="mn">84%</div><div class="ml">Document categorization accuracy · ML-powered classification</div></div>
+      <div class="mc"><div class="mn">91%</div><div class="ml">Agreement metadata completeness · Salesforce CRM connector</div></div>
+      <div class="mc"><div class="mn">100%</div><div class="ml">Document integration quality · intelligent agreement platform</div></div>
+    </div>
+    <div class="stack">
+      <div class="stk-l">Technical stack</div>
+      <div class="stk-p">
+        <span class="sp hi">Bulk Data Migration</span>
+        <span class="sp hi">Document Categorization</span>
+        <span class="sp hi">Agreement Metadata</span>
+        <span class="sp hi">API Design</span>
+        <span class="sp hi">Data Modeling</span>
+        <span class="sp hi">MuleSoft</span>
+        <span class="sp">REST APIs</span>
+        <span class="sp">Embedded Components</span>
+        <span class="sp">Integration Architecture</span>
+        <span class="sp">CLM</span>
+        <span class="sp">Salesforce CRM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="si"><div class="sn">5+</div><div class="ss">Years driving enterprise SaaS integration and data onboarding platform products</div></div>
+  <div class="si"><div class="sn">12+</div><div class="ss">Fortune 500 enterprise clients served across agreement management platforms</div></div>
+  <div class="si"><div class="sn">73%</div><div class="ss">Document processing failure reduction · customer-first discovery and execution</div></div>
+  <div class="si"><div class="sn">4</div><div class="ss">Concurrent platform releases delivered 100% on time with cross-functional teams</div></div>
+</div>
+
+<section class="exp-sec" id="experience">
+  <div class="con">
+    <div class="sh"><span class="shn">01</span><h2 class="sht">Experience</h2><div class="shr"></div></div>
+
+    <div class="ei">
+      <div>
+        <div class="eco">FINRA USA</div>
+        <div class="edt">May 2025 – Sep 2025</div>
+        <div class="ebdg">PM Co-op · Data Onboarding</div>
+      </div>
+      <div>
+        <div class="er">Product Manager Co-op<br>Enterprise Data Onboarding & Document Integration Platform</div>
+        <p class="ed">Collaborated cross-functionally with Engineering, Design, and Data Science to brainstorm, scope, and prioritize high-impact features for enterprise document onboarding. Defined product requirements for bulk data migration and automated document categorization workflows processing 75B+ daily documents. Engaged in design discussions with engineering on API design, data modeling, and integration architecture. Worked closely with enterprise customers to understand agreement onboarding pain points and synthesized feedback into intelligent agreement management feature requirements. Built and gained executive buy-in for new platform capabilities across multiple business units.</p>
+        <div class="ew">
+          <span class="wt">↑34% enterprise adoption</span>
+          <span class="wt">↓73% document processing failures</span>
+          <span class="wt">↓30% integration latency</span>
+          <span class="wt">↑40% integration reliability</span>
+          <span class="wt">New capability approved in 6 weeks</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ei">
+      <div>
+        <div class="eco">Cognizant</div>
+        <div class="edt">Jul 2021 – Aug 2024</div>
+        <div class="ebdg">Full-time · 3 yrs</div>
+      </div>
+      <div>
+        <div class="er">Senior Product Manager<br>Enterprise SaaS Platform & Integration Architecture</div>
+        <p class="ed">Owned product strategy for enterprise SaaS integration platform serving 12+ Fortune 500 clients — defining requirements for bulk data migration, automated document categorization, and Salesforce CRM-connected agreement onboarding pipelines. Drove agreement metadata extraction requirements enabling intelligent document classification. Engaged in deep API design, data modeling, and embedded component architecture discussions with engineering. Built Salesforce-integrated agreement connector architecture using REST API and MuleSoft frameworks. Led automated document categorization using ML-powered document classification supporting CLM and document lifecycle management.</p>
+        <div class="ew">
+          <span class="wt">84% adoption · 6 months</span>
+          <span class="wt">84% categorization accuracy</span>
+          <span class="wt">91% metadata completeness</span>
+          <span class="wt">4 releases 100% on time</span>
+          <span class="wt">↓45% operational effort</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ei">
+      <div>
+        <div class="eco">Cognizant</div>
+        <div class="edt">Jun 2020 – Jul 2021</div>
+        <div class="ebdg">Full-time · 1 yr</div>
+      </div>
+      <div>
+        <div class="er">Associate Product Manager<br>Enterprise Platform & Integration Products</div>
+        <p class="ed">Drove complex projects across multiple enterprise stakeholders with a customer-first mindset — identified through customer discovery that 43% of enterprise users experienced critical document integration failures. Defined product requirements for seamless integration improvements and collaborated with Engineering and Design to ship prioritized features.</p>
+        <div class="ew">
+          <span class="wt">↓29% integration failures</span>
+          <span class="wt">↑22% platform reliability</span>
+          <span class="wt">Customer-first execution</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cap-sec" id="capabilities">
+  <div class="con">
+    <div class="sh"><span class="shn">02</span><h2 class="sht">Platform Capabilities</h2><div class="shr"></div></div>
+    <div class="cap-grid">
+
+      <div class="cg">
+        <div class="cg-tag">Data Onboarding</div>
+        <div class="cg-title">Bulk Data Migration & Document Integration</div>
+        <div class="cg-desc">Defines product requirements for bulk data migration pipelines and seamless document integration — evaluates industry best practices, engages in API design and data modeling discussions with engineering, and ensures scalable integration architecture for high-volume enterprise document onboarding.</div>
+        <div class="cg-metric">↑44% onboarding efficiency · failures 1-in-6 → 1-in-31</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">AI Classification</div>
+        <div class="cg-title">Automated Document Categorization</div>
+        <div class="cg-desc">Drives ML-powered automated document categorization requirements — applies intelligent document classification models to automate agreement management workflows, defines agreement metadata extraction schemas, and ensures categorization accuracy across diverse enterprise document repositories.</div>
+        <div class="cg-metric">84% categorization accuracy · 91% metadata completeness</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">Integration Architecture</div>
+        <div class="cg-title">API Design, Data Modeling & Embedded Components</div>
+        <div class="cg-desc">Translates complex enterprise customer needs into scalable technical requirements — engages in deep engineering design discussions on API design, data modeling, embedded components, and integration architecture. Drives bias toward building scalable capabilities with disciplined focus on execution.</div>
+        <div class="cg-metric">↑35% API performance · ↓45% operational effort</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">CRM Integration</div>
+        <div class="cg-title">Salesforce-Connected Agreement Onboarding</div>
+        <div class="cg-desc">Builds Salesforce CRM-integrated agreement connector architecture — designs REST API and MuleSoft integration frameworks enabling enterprise customers to onboard existing agreement repositories from Salesforce into intelligent agreement management platforms with complete metadata schema.</div>
+        <div class="cg-metric">↑33% Salesforce adoption · 91% agreement metadata completeness</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">Enterprise CLM</div>
+        <div class="cg-title">Intelligent Agreement Management & CLM</div>
+        <div class="cg-desc">Drives intelligent agreement management platform requirements — defines CLM and document lifecycle management features, evaluates enterprise agreement repository integration patterns, and works closely with customers to understand agreement data onboarding needs from existing repositories.</div>
+        <div class="cg-metric">100% document integration quality · 12+ Fortune 500 clients</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">Cross-functional</div>
+        <div class="cg-title">Customer-First Product Execution</div>
+        <div class="cg-desc">Builds and gains executive buy-in for new platform capabilities — collaborates across Engineering, Design, Data Science, Sales, and Customer Success; demonstrates excellent executive presence; brainstorms, scopes, and prioritizes high-impact features; drives complex projects across large organizations with multiple stakeholders.</div>
+        <div class="cg-metric">4 releases 100% on time · ↑40% stakeholder alignment</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="proj-sec" id="projects">
+  <div class="con">
+    <div class="sh"><span class="shn">03</span><h2 class="sht">Key Projects</h2><div class="shr"></div></div>
+    <div class="pg">
+      <div class="pc">
+        <div class="pnum">PROJECT 01 / 02</div>
+        <h3 class="pt">Enterprise Data Onboarding Platform: Bulk Migration, Document Categorization & Integration</h3>
+        <div class="ps">18 MONTHS · LEAD PM · REST APIs · ML · PYTHON · SQL · MuleSoft · DATA MODELING · INTEGRATION ARCHITECTURE</div>
+        <p class="pd">Enterprise customers lacked seamless document integration — bulk data migration was manual, automated document categorization was absent, and no scalable integration architecture existed for high-volume agreement onboarding. Collaborated with Engineering, Design, Data Science, Sales, and Customer Success to define and prioritize high-impact features; defined product requirements for ML-powered automated document categorization and bulk migration pipelines; engaged in API design, data modeling, and integration architecture discussions; evaluated industry best practices for long-term roadmap.</p>
+        <div class="pr2">
+          <div><div class="rn">44%</div><div class="rl">Enterprise onboarding improvement</div></div>
+          <div><div class="rn">84%</div><div class="rl">Document categorization accuracy</div></div>
+          <div><div class="rn">83%</div><div class="rl">Migration failure reduction</div></div>
+          <div><div class="rn">41%</div><div class="rl">Integration reliability improvement</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pnum">PROJECT 02 / 02</div>
+        <h3 class="pt">Intelligent Agreement Management Platform: API Design, Data Modeling & Scalable Integration</h3>
+        <div class="ps">10 MONTHS · PM · REST APIs · SQL · PYTHON · DATA MODELING · EMBEDDED COMPONENTS · MuleSoft · INTEGRATION ARCHITECTURE</div>
+        <p class="pd">Enterprise customers could not integrate their existing agreement repositories — API design gaps, data modeling inconsistencies, and embedded component limitations created friction. Defined product requirements for scalable REST API integrations, data modeling frameworks, and embedded components; worked closely with enterprise customers on agreement data onboarding needs; built Salesforce CRM-connected agreement onboarding pipeline; defined agreement metadata schema supporting automated classification and CLM lifecycle tracking.</p>
+        <div class="pr2">
+          <div><div class="rn">36%</div><div class="rl">API integration adoption improved</div></div>
+          <div><div class="rn">91%</div><div class="rl">Agreement metadata completeness</div></div>
+          <div><div class="rn">33%</div><div class="rl">Enterprise customer retention improved</div></div>
+          <div><div class="rn">100%</div><div class="rl">Document integration quality achieved</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sk-sec" id="skills">
+  <div class="con">
+    <div class="sh"><span class="shn">04</span><h2 class="sht">Skills & Stack</h2><div class="shr"></div></div>
+    <div class="sk-layout">
+      <div class="sk-left">
+        <p class="sk-quote">
+          "Agreements are the most underutilized business data — the opportunity is in making them intelligent."
+          <cite>— Enterprise SaaS PM, 2026</cite>
+        </p>
+      </div>
+      <div class="skg">
+        <div>
+          <div class="skgl">Agreement Management & Data Onboarding</div>
+          <div class="skgt">
+            <span class="st hi">Bulk Data Migration</span>
+            <span class="st hi">Automated Document Categorization</span>
+            <span class="st hi">Agreement Metadata Extraction</span>
+            <span class="st hi">Intelligent Agreement Management</span>
+            <span class="st hi">CLM & Document Lifecycle</span>
+            <span class="st">Scalable Capabilities</span>
+          </div>
+        </div>
+        <div>
+          <div class="skgl">Integration & API</div>
+          <div class="skgt">
+            <span class="st sl">API Design</span>
+            <span class="st sl">Data Modeling</span>
+            <span class="st sl">Integration Architecture</span>
+            <span class="st sl">REST APIs</span>
+            <span class="st sl">MuleSoft</span>
+            <span class="st sl">Embedded Components</span>
+            <span class="st">OAuth 2.0 · SOAP APIs</span>
+            <span class="st">Salesforce CRM Integration</span>
+          </div>
+        </div>
+        <div>
+          <div class="skgl">Product & Cross-functional</div>
+          <div class="skgt">
+            <span class="st hi">Customer-First Mindset</span>
+            <span class="st hi">Product Requirements Definition</span>
+            <span class="st hi">Executive Buy-in Building</span>
+            <span class="st">Engineering · Design · Data Science</span>
+            <span class="st">Sales · Customer Success</span>
+            <span class="st">SQL · Python · Agile/SAFe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="edu-sec">
+  <div class="con">
+    <div class="sh"><span class="shn">05</span><h2 class="sht">Education</h2><div class="shr"></div></div>
+    <div class="edu-g">
+      <div class="ec">
+        <div class="ed2">Master of Science — Information Technology</div>
+        <div class="es">University of Denver · Currently enrolled</div>
+        <div class="er2"><span class="eg">GPA 3.97 / 4.0</span><span class="edt2">Aug 2024 – May 2026</span></div>
+      </div>
+      <div class="ec">
+        <div class="ed2">Bachelor of Engineering — Computer Science</div>
+        <div class="es">Anna University</div>
+        <div class="er2"><span class="eg">GPA 3.8 / 4.0</span><span class="edt2">Aug 2017 – May 2021</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ct-sec" id="contact">
+  <div class="con">
+    <div class="ct-ey">Open to opportunities</div>
+    <h2 class="ct-h">Building platforms that make<br>agreements <em>intelligent.</em></h2>
+    <p class="ct-sub">Available · Enterprise SaaS PM · Integration Architecture · Agreement Management · San Francisco, CA</p>
+    <div class="ct-links">
+      <a href="mailto:kiruthikavenkat2704@gmail.com" class="cl">✉ &nbsp;kiruthikavenkat2704@gmail.com</a>
+      <a href="tel:+17208135590" class="cl">✆ &nbsp;(720) 813-5590</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="fn">Kiruthika Venkatesan</span>
+  <span class="fr">Enterprise SaaS PM · Agreement Management · Integration Architecture · Portfolio 2026</span>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*90);});
+},{threshold:.07});
+document.querySelectorAll('.ei,.pc').forEach(el=>obs.observe(el));
+const secs=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nr a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-150)cur=s.id;});
+  links.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+});
+</script>
+</body>
+</html>
